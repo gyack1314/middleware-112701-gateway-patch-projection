@@ -1,0 +1,12 @@
+{"at":0,"kind":"mapping","record":{"rev":1,"fields":{"note":{"refs":["a.note"],"allow_null":true},"rate":{"refs":["b.interval"],"allow_null":false}}}}
+{"at":0,"kind":"source","record":{"service":"a","tx_group":"","values":{"note":"old","private":"keep"},"versions":{"note":1,"private":1}}}
+{"at":0,"kind":"source","record":{"service":"b","tx_group":"","values":{"interval":5},"versions":{"interval":1}}}
+{"at":1,"kind":"read","record":{"view":"v","rev":1}}
+{"at":2,"kind":"source","record":{"service":"a","tx_group":"","values":{"note":"old","private":"new"},"versions":{"note":1,"private":2}}}
+{"at":2,"kind":"source","record":{"service":"b","tx_group":"","values":{"interval":8},"versions":{"interval":2}}}
+{"at":3,"kind":"patch","record":{"id":"p","view":"v","mask":["note","rate"],"changes":{"note":{"op":"null"},"rate":{"op":"set","value":9}}}}
+{"at":4,"kind":"result","record":{"id":"p","service":"a","accepted":["a.note"],"conflicts":[]}}
+{"at":4,"kind":"result","record":{"id":"p","service":"b","accepted":[],"conflicts":["b.interval"]}}
+{"at":5,"kind":"restart","record":{}}
+{"at":6,"kind":"patch","record":{"id":"p","view":"v","mask":["note","rate"],"changes":{"note":{"op":"null"},"rate":{"op":"set","value":9}}}}
+{"at":7,"kind":"inspect","record":{"id":"p"}}
